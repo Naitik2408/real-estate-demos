@@ -75,12 +75,13 @@
       .join('');
   }
 
-  /* Hero Slides & Thumbnails */
+  /* Hero Slides, Thumbnails & Auto-Scroll Carousel */
+  const heroSection = document.querySelector('.hero-carousel');
   const slidesWrap = document.getElementById('hero-slides');
   const thumbsWrap = document.getElementById('hero-thumbs');
   const thumbCounter = document.getElementById('thumb-counter');
-  const viewGalleryBtn = document.getElementById('view-gallery-btn');
   let activeSlide = 0;
+  let autoSlideTimer = null;
 
   if (slidesWrap && thumbsWrap) {
     slidesWrap.innerHTML = project.gallery
@@ -99,10 +100,6 @@
           </button>`
       )
       .join('');
-
-    if (viewGalleryBtn) {
-      viewGalleryBtn.textContent = `VIEW GALLERY ( ${project.gallery.length} )`;
-    }
   }
 
   const updateSlide = (nextIdx) => {
@@ -117,15 +114,40 @@
     if (thumbCounter) thumbCounter.textContent = `${activeSlide + 1} / ${total}`;
   };
 
-  updateSlide(0);
+  const stopAutoSlide = () => {
+    if (autoSlideTimer) {
+      clearInterval(autoSlideTimer);
+      autoSlideTimer = null;
+    }
+  };
 
-  document.getElementById('hero-prev')?.addEventListener('click', () => updateSlide(activeSlide - 1));
-  document.getElementById('hero-next')?.addEventListener('click', () => updateSlide(activeSlide + 1));
-  document.getElementById('thumb-prev')?.addEventListener('click', () => updateSlide(activeSlide - 1));
-  document.getElementById('thumb-next')?.addEventListener('click', () => updateSlide(activeSlide + 1));
+  const startAutoSlide = () => {
+    stopAutoSlide();
+    if (project.gallery.length > 1 && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      autoSlideTimer = setInterval(() => updateSlide(activeSlide + 1), 4500);
+    }
+  };
+
+  updateSlide(0);
+  startAutoSlide();
+
+  const manualStep = (idx) => {
+    updateSlide(idx);
+    startAutoSlide();
+  };
+
+  document.getElementById('hero-prev')?.addEventListener('click', () => manualStep(activeSlide - 1));
+  document.getElementById('hero-next')?.addEventListener('click', () => manualStep(activeSlide + 1));
+  document.getElementById('thumb-prev')?.addEventListener('click', () => manualStep(activeSlide - 1));
+  document.getElementById('thumb-next')?.addEventListener('click', () => manualStep(activeSlide + 1));
   thumbsWrap?.querySelectorAll('[data-slide-idx]').forEach((btn) => {
-    btn.addEventListener('click', () => updateSlide(Number(btn.getAttribute('data-slide-idx'))));
+    btn.addEventListener('click', () => manualStep(Number(btn.getAttribute('data-slide-idx'))));
   });
+
+  heroSection?.addEventListener('mouseenter', stopAutoSlide);
+  heroSection?.addEventListener('mouseleave', startAutoSlide);
+  heroSection?.addEventListener('focusin', stopAutoSlide);
+  heroSection?.addEventListener('focusout', startAutoSlide);
 
   /* 3. Amenities Pill Grid with Load More */
   const amenitiesGrid = document.getElementById('amenities-pill-grid');
@@ -268,11 +290,16 @@
   }
   setText('rera-code-label', project.rera);
 
-  /* 7. Location & Nearby Landmarks */
+  /* 7. Location & Visual Google Map Embed */
   setText('location-address-text', project.fullAddress);
   const mapsLink = document.getElementById('open-maps-link');
   if (mapsLink) {
     mapsLink.href = `https://www.google.com/maps/search/?api=1&query=${project.mapsQuery}`;
+  }
+  const mapIframe = document.getElementById('location-map-iframe');
+  if (mapIframe) {
+    mapIframe.src = `https://maps.google.com/maps?q=${project.mapsQuery}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+    mapIframe.title = `${project.name} — Google Map`;
   }
   const nearbyList = document.getElementById('nearby-list');
   if (nearbyList) {
@@ -317,7 +344,16 @@
   if (priceSlider && tenureSlider && downSlider && rateSlider) {
     priceSlider.value = String(project.defaultEmiPrice || 5200000);
 
+    const syncSliderFill = (slider) => {
+      const min = Number(slider.min);
+      const max = Number(slider.max);
+      const val = Number(slider.value);
+      const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+      slider.style.setProperty('--pct', `${pct}%`);
+    };
+
     const recalc = () => {
+      [priceSlider, tenureSlider, downSlider, rateSlider].forEach(syncSliderFill);
       const price = Number(priceSlider.value);
       const years = Number(tenureSlider.value);
       const downPct = Number(downSlider.value);
@@ -372,57 +408,24 @@
   }
   document.querySelectorAll('dialog').forEach((d) => d.addEventListener('close', () => { d.returnValue = ''; }));
 
-  /* Lightbox */
-  const lbDialog = document.getElementById('gallery-lightbox');
-  const lbImg = document.getElementById('lb-img');
-  const lbTitle = document.getElementById('lb-title');
-  const lbCount = document.getElementById('lb-count');
-  const lbThumbs = document.getElementById('lb-thumbs');
-  let lbIndex = 0;
-
-  const renderLb = (idx) => {
-    const total = project.gallery.length;
-    lbIndex = (idx + total) % total;
-    const item = project.gallery[lbIndex];
-    if (lbImg) {
-      lbImg.src = item.src;
-      lbImg.alt = item.caption;
-      lbImg.classList.remove('is-zoomed');
-    }
-    if (lbTitle) lbTitle.textContent = item.caption;
-    if (lbCount) lbCount.textContent = `${lbIndex + 1} / ${total}`;
-    lbThumbs?.querySelectorAll('.lb-thumb').forEach((b, i) => b.classList.toggle('is-active', i === lbIndex));
-  };
-
-  if (lbThumbs) {
-    lbThumbs.innerHTML = project.gallery
-      .map(
-        (g, i) =>
-          `<button type="button" class="lb-thumb${i === 0 ? ' is-active' : ''}" data-lb-idx="${i}" aria-label="Show image ${i + 1}"><img src="${g.src}" alt=""></button>`
-      )
-      .join('');
-    lbThumbs.querySelectorAll('[data-lb-idx]').forEach((b) => {
-      b.addEventListener('click', () => renderLb(Number(b.getAttribute('data-lb-idx'))));
-    });
-  }
-
-  viewGalleryBtn?.addEventListener('click', () => {
-    renderLb(activeSlide);
-    lbDialog?.showModal();
-  });
-  document.getElementById('lb-prev')?.addEventListener('click', () => renderLb(lbIndex - 1));
-  document.getElementById('lb-next')?.addEventListener('click', () => renderLb(lbIndex + 1));
-  document.getElementById('lb-zoom')?.addEventListener('click', () => lbImg?.classList.toggle('is-zoomed'));
-  lbDialog?.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') renderLb(lbIndex - 1);
-    if (e.key === 'ArrowRight') renderLb(lbIndex + 1);
-  });
-
-  /* Callback Modal */
+  /* Callback & Brochure Modal */
   const cbDialog = document.getElementById('callback-dialog');
+  const cbSubmitBtn = document.getElementById('callback-submit-btn');
+
   document.querySelectorAll('[data-open-callback]').forEach((btn) => {
     btn.addEventListener('click', () => {
       setText('callback-modal-title', `Request a Callback — ${project.name}`);
+      if (cbSubmitBtn) cbSubmitBtn.textContent = 'SUBMIT';
+      const status = cbDialog?.querySelector('.form-status-msg');
+      if (status) { status.hidden = true; status.textContent = ''; }
+      cbDialog?.showModal();
+    });
+  });
+
+  document.querySelectorAll('[data-open-brochure]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setText('callback-modal-title', `Download Brochure — ${project.name}`);
+      if (cbSubmitBtn) cbSubmitBtn.textContent = 'UNLOCK BROCHURE PDF';
       const status = cbDialog?.querySelector('.form-status-msg');
       if (status) { status.hidden = true; status.textContent = ''; }
       cbDialog?.showModal();

@@ -94,7 +94,7 @@
           <!-- 3-Cell Connected Frosted Glass Strip -->
           <div class="hero-facts" id="hero-facts" aria-label="Key property facts"></div>
 
-          <!-- Interactive Thumbnail Strip & View Gallery -->
+          <!-- Interactive Thumbnail Strip -->
           <div class="hero-thumbs-row">
             <div class="hero-thumbs" id="hero-thumbs"></div>
             <div class="hero-gallery-controls">
@@ -102,7 +102,6 @@
               <span id="thumb-counter" class="thumb-counter">1 / 6</span>
               <button type="button" id="thumb-next" class="thumb-nav-btn" aria-label="Next slide">&rsaquo;</button>
             </div>
-            <button type="button" id="view-gallery-btn" class="view-gallery-btn">VIEW GALLERY ( 6 )</button>
           </div>
         </div>
 
@@ -123,6 +122,11 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.48h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.4Zm-8.46 18.34h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.7.97.99-3.6-.24-.37a9.88 9.88 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.86-9.93 9.86Zm5.44-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
             WhatsApp Us
           </a>
+
+          <button type="button" class="cta-brochure-glass" data-open-brochure>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Brochure
+          </button>
         </div>
       </div>
     </section>
@@ -269,6 +273,9 @@
                 <p id="location-address-text" style="font-size:0.9rem;color:var(--ink);"></p>
                 <a id="open-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline-navy" style="min-height:40px;padding:0.45rem 0.9rem;font-size:0.8rem;">Open in Google Maps &rarr;</a>
               </div>
+              <div class="location-map-embed">
+                <iframe id="location-map-iframe" title="Project location on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+              </div>
               <div class="nearby-list" id="nearby-list"></div>
             </div>
           </article>
@@ -295,7 +302,8 @@
                       <label for="calc-price">Property Price</label>
                       <span class="slider-group__val" id="val-price">₹52,00,000</span>
                     </div>
-                    <input type="range" id="calc-price" min="1500000" max="15000000" step="100000" value="5200000">
+                    <input type="range" id="calc-price" class="ui-range" min="1500000" max="15000000" step="100000" value="5200000">
+                    <div class="slider-group__bounds"><span>₹15L</span><span>₹1.5Cr</span></div>
                   </div>
 
                   <div class="slider-group">
@@ -303,7 +311,8 @@
                       <label for="calc-tenure">Loan Tenure</label>
                       <span class="slider-group__val" id="val-tenure">20 Years</span>
                     </div>
-                    <input type="range" id="calc-tenure" min="5" max="30" step="1" value="20">
+                    <input type="range" id="calc-tenure" class="ui-range" min="5" max="30" step="1" value="20">
+                    <div class="slider-group__bounds"><span>5 yrs</span><span>30 yrs</span></div>
                   </div>
 
                   <div class="slider-group">
@@ -311,7 +320,8 @@
                       <label for="calc-down">Down Payment</label>
                       <span class="slider-group__val" id="val-down">20%</span>
                     </div>
-                    <input type="range" id="calc-down" min="10" max="60" step="5" value="20">
+                    <input type="range" id="calc-down" class="ui-range" min="10" max="60" step="5" value="20">
+                    <div class="slider-group__bounds"><span>10%</span><span>60%</span></div>
                   </div>
 
                   <div class="slider-group">
@@ -319,7 +329,8 @@
                       <label for="calc-rate">Interest Rate</label>
                       <span class="slider-group__val" id="val-rate">8.50%</span>
                     </div>
-                    <input type="range" id="calc-rate" min="7" max="12" step="0.05" value="8.50">
+                    <input type="range" id="calc-rate" class="ui-range" min="7" max="12" step="0.05" value="8.50">
+                    <div class="slider-group__bounds"><span>7.0%</span><span>12.0%</span></div>
                   </div>
                 </div>
 
@@ -376,6 +387,11 @@
               <a href="#" target="_blank" rel="noopener noreferrer" class="agent-whatsapp-link" data-wa-link>
                 Or contact us via WhatsApp &rarr;
               </a>
+
+              <button type="button" class="btn-sand-brochure" data-open-brochure>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download Project Brochure
+              </button>
 
               <div style="font-size:0.78rem;color:var(--ink-muted);border-top:1px solid var(--border-light);padding-top:0.85rem;line-height:1.55;">
                 <strong>Direct Desk:</strong> +91 92641 92603 / 04 / 05<br>
@@ -606,31 +622,10 @@
           </div>
         </div>
 
-        <button type="submit" class="btn-solid-navy" style="width:100%;margin-top:0.35rem;">SUBMIT</button>
+        <button type="submit" id="callback-submit-btn" class="btn-solid-navy" style="width:100%;margin-top:0.35rem;">SUBMIT</button>
         <div class="form-status-msg" role="status" aria-live="polite" hidden></div>
       </form>
     </div>
-  </dialog>
-
-  <dialog id="gallery-lightbox" class="gallery-lightbox" closedby="any" aria-labelledby="lb-title">
-    <div class="lb-top">
-      <div>
-        <h1 id="lb-title" style="font-family:var(--font-display);font-size:0.95rem;font-weight:400;">Gallery</h1>
-        <span id="lb-count" style="font-size:0.78rem;color:#BFDBFE;">1 / 6</span>
-      </div>
-      <div style="display:flex;gap:0.5rem;">
-        <button type="button" id="lb-zoom" class="thumb-nav-btn" aria-label="Toggle zoom">&#128269;</button>
-        <button type="button" id="lb-prev" class="thumb-nav-btn" aria-label="Previous image">&larr;</button>
-        <button type="button" id="lb-next" class="thumb-nav-btn" aria-label="Next image">&rarr;</button>
-        <form method="dialog">
-          <button type="submit" value="close" class="thumb-nav-btn" aria-label="Close gallery">&times;</button>
-        </form>
-      </div>
-    </div>
-    <div class="lb-stage">
-      <img id="lb-img" src="" alt="">
-    </div>
-    <div class="lb-thumbs" id="lb-thumbs"></div>
   </dialog>
 
   <script src="projects-data.js"></script>
