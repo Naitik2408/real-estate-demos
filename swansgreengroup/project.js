@@ -123,13 +123,21 @@
 
   const startAutoSlide = () => {
     stopAutoSlide();
-    if (project.gallery.length > 1 && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-      autoSlideTimer = setInterval(() => updateSlide(activeSlide + 1), 4500);
+    if (project.gallery && project.gallery.length > 1) {
+      autoSlideTimer = setInterval(() => {
+        updateSlide(activeSlide + 1);
+      }, 4000);
     }
   };
 
   updateSlide(0);
   startAutoSlide();
+
+  // Resume auto-slide if document visibility changes back to visible
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopAutoSlide();
+    else startAutoSlide();
+  });
 
   const manualStep = (idx) => {
     updateSlide(idx);
@@ -290,7 +298,7 @@
   }
   setText('rera-code-label', project.rera);
 
-  /* 7. Location & Visual Google Map Embed */
+  /* 7. Location & Visual Interactive Map Embed */
   setText('location-address-text', project.fullAddress);
   const mapsLink = document.getElementById('open-maps-link');
   if (mapsLink) {
@@ -298,8 +306,11 @@
   }
   const mapIframe = document.getElementById('location-map-iframe');
   if (mapIframe) {
-    mapIframe.src = `https://maps.google.com/maps?q=${project.mapsQuery}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
-    mapIframe.title = `${project.name} — Google Map`;
+    // OpenStreetMap embeds reliably without API keys or HTTP 404/Permission Denied errors
+    const osmBbox = project.osmBbox || '85.135,25.570,85.185,25.610';
+    const osmMarker = project.osmMarker || '25.588,85.158';
+    mapIframe.src = `https://www.openstreetmap.org/export/embed.html?bbox=${osmBbox}&layer=mapnik&marker=${osmMarker}`;
+    mapIframe.title = `${project.name} — Interactive Map Location`;
   }
   const nearbyList = document.getElementById('nearby-list');
   if (nearbyList) {
@@ -411,23 +422,37 @@
   /* Callback & Brochure Modal */
   const cbDialog = document.getElementById('callback-dialog');
   const cbSubmitBtn = document.getElementById('callback-submit-btn');
+  const cbSelect = document.getElementById('cb-project');
+
+  const prepareModal = (title, btnText, subtitleText) => {
+    setText('callback-modal-title', title);
+    if (subtitleText) setText('callback-modal-subtitle', subtitleText);
+    if (cbSubmitBtn) cbSubmitBtn.textContent = btnText;
+    if (cbSelect && project.name) {
+      cbSelect.value = project.name;
+    }
+    const status = cbDialog?.querySelector('.form-status');
+    if (status) { status.hidden = true; status.textContent = ''; }
+  };
 
   document.querySelectorAll('[data-open-callback]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      setText('callback-modal-title', `Request a Callback — ${project.name}`);
-      if (cbSubmitBtn) cbSubmitBtn.textContent = 'SUBMIT';
-      const status = cbDialog?.querySelector('.form-status-msg');
-      if (status) { status.hidden = true; status.textContent = ''; }
+      prepareModal(
+        `Request a Callback — ${project.name}`,
+        'Request Callback',
+        'Our Patna advisory team will call you back at your preferred time.'
+      );
       cbDialog?.showModal();
     });
   });
 
   document.querySelectorAll('[data-open-brochure]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      setText('callback-modal-title', `Download Brochure — ${project.name}`);
-      if (cbSubmitBtn) cbSubmitBtn.textContent = 'UNLOCK BROCHURE PDF';
-      const status = cbDialog?.querySelector('.form-status-msg');
-      if (status) { status.hidden = true; status.textContent = ''; }
+      prepareModal(
+        `Download Brochure — ${project.name}`,
+        'Download Brochure PDF',
+        'Enter your details to instantly unlock the official project brochure and floor layout plan.'
+      );
       cbDialog?.showModal();
     });
   });
@@ -441,11 +466,11 @@
         firstInvalid?.focus();
         return;
       }
-      const status = form.querySelector('.form-status-msg');
+      const status = form.querySelector('.form-status');
       const name = new FormData(form).get('full_name') || 'there';
       if (status) {
         status.hidden = false;
-        status.textContent = `Thank you, ${name}. Our Swansgreen Patna advisor (+91 92641 92603) will connect with you regarding ${project.name}.`;
+        status.textContent = `Thank you, ${name}! Your request for ${project.name} has been received. Our Swansgreen Patna advisor (+91 92641 92603) will connect shortly.`;
       }
       form.reset();
     });
