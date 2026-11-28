@@ -16,11 +16,15 @@ A collection of modern, high-conversion real estate web demos built for upcoming
 ├── index.html                  # Root client demo showcase portal
 ├── README.md                   # Repository documentation
 └── swansgreengroup/            # Client Demo #1 — Swansgreen Infra Project Pvt. Ltd.
-    ├── index.html              # Complete landing page & interactive modals
-    ├── styles.css              # Design system (Navy #0D365E, Sand #E7DCCD, sharp 0px radii)
-    ├── main.js                 # Native <dialog> modals, lightbox, tabs, quiz & form validation
+    ├── index.html              # Main landing page with clickable project cards & micro-interactions
+    ├── styles.css              # Design system, scroll-driven reveals & micro-interactions
+    ├── main.js                 # Modals, lightbox, quiz, marquee pause/play & reveal fallback
+    ├── project.html            # Dynamic project detail page (modeled after Rocky RO-S-04254)
+    ├── project.css             # Detail page 2-column sticky sidebar, hero carousel & EMI styles
+    ├── project.js              # Dynamic project hydration, carousel, lightbox & EMI calculator
+    ├── projects-data.js        # Structured dataset for all 6 Swansgreen Patna projects
     └── assets/
-        └── images/             # 8 bespoke architectural & editorial visuals
+        └── images/             # Bespoke architectural & editorial visuals
 ```
 
 ---

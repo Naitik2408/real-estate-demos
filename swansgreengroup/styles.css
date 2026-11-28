@@ -1877,6 +1877,7 @@ textarea.form-control {
 .footer-bottom {
   margin-top: 3rem;
   padding-top: 1.5rem;
+  padding-inline-end: 4.5rem;
   border-top: 1px solid rgba(255, 255, 255, 0.16);
   display: flex;
   flex-wrap: wrap;
@@ -2098,3 +2099,164 @@ dialog.lightbox-dialog:modal {
   border-left: 3px solid var(--navy);
   margin-bottom: 1.25rem;
 }
+
+/* ==========================================================================
+   17. Micro-Interactions, Project Card Links & Scroll-Driven Animations
+   ========================================================================== */
+.project-card__link {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-card__title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.project-card__view-cue {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+  opacity: 0.65;
+  white-space: nowrap;
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
+}
+
+.project-card:hover .project-card__view-cue,
+.project-card__link:focus-visible .project-card__view-cue {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+/* Tactile Button Micro-Interactions */
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Amenity Icon Hover Micro-Interaction */
+.amenity-item {
+  transition: border-color 0.25s ease;
+}
+.amenity-item__icon {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-out);
+}
+.amenity-item:hover {
+  border-top-color: var(--navy);
+}
+.amenity-item:hover .amenity-item__icon {
+  background-color: var(--navy);
+  border-color: var(--navy);
+  color: var(--sand);
+  transform: translateY(-3px);
+}
+
+/* Drive-Time Row Micro-Interaction */
+.drive-time-row {
+  transition: background-color 0.2s ease, padding-inline-start 0.25s var(--ease-out);
+}
+.drive-time-row:hover {
+  background-color: rgba(231, 220, 205, 0.28);
+  padding-inline-start: 0.65rem;
+}
+
+/* Marquee Pause/Play Control (WCAG 2.2.2) */
+.marquee-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+.marquee-bar .marquee-viewport {
+  flex: 1;
+  min-width: 0;
+}
+.marquee-track.is-paused {
+  animation-play-state: paused;
+}
+.marquee-toggle-btn {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--navy-25);
+  color: var(--navy);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.marquee-toggle-btn:hover {
+  background-color: var(--navy);
+  color: #FFFFFF;
+}
+
+/* Opt-in Motion: Hero Stagger, Dialog Entry, & Scroll-Driven Reveals */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-rise {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero__title    { animation: hero-rise 0.7s var(--ease-out) 0.05s backwards; }
+  .hero__subtitle { animation: hero-rise 0.7s var(--ease-out) 0.16s backwards; }
+  .hero__actions  { animation: hero-rise 0.7s var(--ease-out) 0.28s backwards; }
+  .hero__stats    { animation: hero-rise 0.7s var(--ease-out) 0.40s backwards; }
+
+  dialog:modal {
+    transition:
+      opacity 0.25s var(--ease-out),
+      transform 0.25s var(--ease-out),
+      display 0.25s allow-discrete,
+      overlay 0.25s allow-discrete;
+  }
+  @starting-style {
+    dialog[open]:modal {
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+    }
+  }
+
+  /* Modern Web Guidance: Scroll-Driven Entry Effects */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes scroll-fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .reveal,
+    .amenity-item,
+    .gallery-tile,
+    .expert-card {
+      animation: scroll-fade-up auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+  }
+
+  /* Fallback class used by IntersectionObserver when view() is unsupported */
+  .js-reveal-ready {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+  }
+  .js-reveal-ready.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+

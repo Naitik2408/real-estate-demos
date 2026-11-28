@@ -423,4 +423,37 @@
   };
 
   document.querySelectorAll('form[data-validate-form]').forEach(setupForm);
+
+  /* 9. Marquee Pause/Play Toggle (WCAG 2.2.2) */
+  const marqueeTrack = document.getElementById('marquee-track');
+  const marqueeToggle = document.getElementById('marquee-toggle');
+  if (marqueeTrack && marqueeToggle) {
+    marqueeToggle.addEventListener('click', () => {
+      const paused = marqueeTrack.classList.toggle('is-paused');
+      marqueeToggle.textContent = paused ? 'Play' : 'Pause';
+    });
+  }
+
+  /* 10. Scroll Reveal Fallback (only when CSS view() timeline is unsupported) */
+  if (
+    !CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
+    window.matchMedia('(prefers-reduced-motion: no-preference)').matches
+  ) {
+    const revealEls = document.querySelectorAll('.reveal, .amenity-item, .gallery-tile, .expert-card');
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealEls.forEach((el) => {
+      el.classList.add('js-reveal-ready');
+      io.observe(el);
+    });
+  }
 })();
