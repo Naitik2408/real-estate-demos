@@ -213,26 +213,26 @@ button { cursor: pointer; background: none; border: none; }
 }
 
 /* ==========================================================================
-   2. Full-Bleed Hero Fade Carousel (Modeled after RO-S-04254)
+   2. Full-Bleed Hero Fade Carousel (100vh / 100svh Full Screen Coverage)
    ========================================================================== */
 .hero-carousel {
   position: relative;
-  min-height: 85svh;
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   color: #FFFFFF;
   background: var(--navy-deep);
   overflow: hidden;
-  padding-top: calc(var(--header-h, 72px) + 1.25rem);
-  padding-bottom: 2rem;
+  padding-top: calc(var(--header-h, 72px) + 0.75rem);
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .hero-carousel {
-    min-height: min(92svh, 780px);
     padding-top: 96px;
-    padding-bottom: 2.25rem;
+    padding-bottom: 2.5rem;
   }
 }
 
